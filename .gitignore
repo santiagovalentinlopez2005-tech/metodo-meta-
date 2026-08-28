@@ -1,0 +1,7 @@
+# Fuentes sin optimizar / material de referencia — no lo usa el sitio en producción
+/imagenes landing/
+assets/covers/REFERENCE_SHEET_7_COVERS.png
+
+# Sistema
+.DS_Store
+Thumbs.db
