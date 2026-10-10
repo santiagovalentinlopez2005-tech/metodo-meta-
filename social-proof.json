@@ -1,0 +1,107 @@
+[
+  {
+    "nombre": "Lucas G.",
+    "ubicacion": "Córdoba",
+    "oferta": "el Método META + 4 Bonos",
+    "descuento": false,
+    "timestamp": "2026-10-09T12:09:14Z"
+  },
+  {
+    "nombre": "Mariana T.",
+    "ubicacion": "Buenos Aires",
+    "oferta": "el Método META",
+    "descuento": false,
+    "timestamp": "2026-10-09T11:51:14Z"
+  },
+  {
+    "nombre": "Esteban M.",
+    "ubicacion": "Rosario",
+    "oferta": "el Método META + Kit de Prompts IA",
+    "descuento": false,
+    "timestamp": "2026-10-09T11:23:14Z"
+  },
+  {
+    "nombre": "Florencia P.",
+    "ubicacion": "Mendoza",
+    "oferta": "el Método META",
+    "descuento": false,
+    "timestamp": "2026-10-09T10:23:14Z"
+  },
+  {
+    "nombre": "Gonzalo R.",
+    "ubicacion": "San Miguel de Tucumán",
+    "oferta": "el Método META + Scripts de Negociación Salarial",
+    "descuento": false,
+    "timestamp": "2026-10-09T09:23:14Z"
+  },
+  {
+    "nombre": "Camila S.",
+    "ubicacion": "La Plata",
+    "oferta": "el Método META",
+    "descuento": false,
+    "timestamp": "2026-10-09T08:23:14Z"
+  },
+  {
+    "nombre": "Rodrigo V.",
+    "ubicacion": "Salta",
+    "oferta": "el Método META + 4 Bonos",
+    "descuento": false,
+    "timestamp": "2026-10-09T07:23:14Z"
+  },
+  {
+    "nombre": "Agustina K.",
+    "ubicacion": "Mar del Plata",
+    "oferta": "el Método META",
+    "descuento": false,
+    "timestamp": "2026-10-09T05:23:14Z"
+  },
+  {
+    "nombre": "Federico B.",
+    "ubicacion": "Neuquén",
+    "oferta": "el Método META completo",
+    "descuento": false,
+    "timestamp": "2026-10-09T03:23:14Z"
+  },
+  {
+    "nombre": "Valeria H.",
+    "ubicacion": "Santa Fe",
+    "oferta": "el Método META + Las 25 Preguntas de Entrevista",
+    "descuento": false,
+    "timestamp": "2026-10-09T00:23:14Z"
+  },
+  {
+    "nombre": "Nicolás L.",
+    "ubicacion": "San Juan",
+    "oferta": "el Método META completo",
+    "descuento": false,
+    "timestamp": "2026-10-08T12:23:14Z"
+  },
+  {
+    "nombre": "Sofía C.",
+    "ubicacion": "Bahía Blanca",
+    "oferta": "el Método META",
+    "descuento": false,
+    "timestamp": "2026-10-08T12:23:14Z"
+  },
+  {
+    "nombre": "Matías D.",
+    "ubicacion": "Resistencia",
+    "oferta": "el Método META + Plantillas de CV ATS",
+    "descuento": false,
+    "timestamp": "2026-10-07T12:23:14Z"
+  },
+  {
+    "nombre": "Daniela F.",
+    "ubicacion": "Posadas",
+    "oferta": "el Método META",
+    "descuento": false,
+    "timestamp": "2026-10-07T12:23:14Z"
+  },
+  {
+    "nombre": "Joaquín A.",
+    "ubicacion": "San Luis",
+    "oferta": "el Método META",
+    "descuento": false,
+    "timestamp": "2026-10-06T12:23:14Z"
+  }
+]

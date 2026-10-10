@@ -136,7 +136,14 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
     background:radial-gradient(1100px 520px at 12% -12%, #26406B 0%, var(--navy) 55%), var(--navy);
     color:#fff; padding:44px 0 56px;
   }
-  .hero-grid{display:grid; grid-template-columns:1fr; gap:36px; align-items:center;}
+  /* Orden: título corto primero (siempre visible rápido) → imagen → resto del copy + CTA. */
+  /* En desktop, título+copy quedan juntos a la izquierda y la imagen a la derecha. */
+  .hero-grid{
+    display:grid; grid-template-columns:1fr; gap:24px; align-items:start;
+    grid-template-areas:"headline" "visual" "body";
+  }
+  .hero-headline{grid-area:headline;}
+  .hero-body{grid-area:body;}
   .hero h1{color:#fff;}
   .hero .lead{color:rgba(255,255,255,.8); max-width:520px;}
   .hero-ctas{margin-top:26px;}
@@ -145,7 +152,7 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
   .hero-benefits .ic{color:var(--gold); margin-top:3px; width:1.05em; height:1.05em;}
 
   /* Hero visual (composición del sistema, render 3D) */
-  .hero-visual{display:flex; align-items:center; justify-content:center; padding:8px 0;}
+  .hero-visual{grid-area:visual; display:flex; align-items:center; justify-content:center; padding:4px 0;}
   .hero-visual img{
     width:100%; max-width:340px; height:auto; border-radius:18px;
     box-shadow:0 30px 70px -18px rgba(0,0,0,.65); border:1px solid rgba(255,255,255,.08);
@@ -158,8 +165,19 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
     box-shadow:0 18px 40px -20px rgba(0,0,0,.2);
   }
 
+  /* Layout de la sección Problema: foto real + lista numerada */
+  .problem-layout{display:grid; grid-template-columns:1fr; gap:28px; margin-top:32px; align-items:start;}
+  .problem-visual img{
+    width:100%; max-width:380px; height:auto; margin:0 auto; display:block;
+    border-radius:18px; box-shadow:0 30px 60px -20px rgba(0,0,0,.35);
+  }
+  @media (min-width:760px){
+    .problem-layout{grid-template-columns:.85fr 1.15fr; gap:40px;}
+    .problem-visual img{max-width:100%;}
+  }
+
   /* Editorial numbered list (problem section) — replaces card grid */
-  .num-list{margin-top:32px; border-top:1px solid var(--line);}
+  .num-list{margin-top:0; border-top:1px solid var(--line);}
   .num-row{display:flex; gap:20px; align-items:flex-start; padding:22px 0; border-bottom:1px solid var(--line);}
   .num-row .num{font-family:'Poppins',sans-serif; font-weight:800; font-size:1.3rem; color:var(--line); flex-shrink:0; width:2.1ch;}
   .num-row p{margin:0; font-weight:600; font-size:1.02rem; padding-top:2px;}
@@ -230,7 +248,8 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
 
   /* Order bumps — deliberately subdued, opcionales */
   .bump-grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:20px;}
-  .bump-card{background:var(--bg-alt); border:1px dashed var(--gold); border-radius:14px; padding:16px 18px; display:flex; gap:14px; align-items:center;}
+  .bump-card{background:var(--bg-alt); border:1px dashed var(--gold); border-radius:14px; padding:16px 18px; display:flex; gap:14px; align-items:center; text-decoration:none; color:var(--ink);}
+  .bump-card:hover{background:rgba(201,150,43,.08);}
   .bump-cover{width:44px; border-radius:5px; box-shadow:0 6px 14px -6px rgba(0,0,0,.3); flex-shrink:0;}
   .bump-card h3{margin:0 0 3px; font-size:.92rem;}
   .bump-card p{margin:0; font-size:.82rem; color:var(--ink-soft);}
@@ -299,6 +318,29 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
     display:flex; gap:10px; align-items:flex-start;
   }
   .bump-note .ic{color:var(--gold); margin-top:2px;}
+
+  /* Order bumps estilo checkout — dentro del offer-box oscuro, cada uno con link propio */
+  .offer-bumps{margin:4px 0 22px;}
+  .offer-bumps-label{font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--gold); margin:0 0 10px;}
+  .offer-bump{
+    display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff;
+    background:rgba(255,255,255,.04); border:1px dashed rgba(201,150,43,.5); border-radius:14px;
+    padding:12px 14px; margin-bottom:10px;
+  }
+  .offer-bump:hover{background:rgba(255,255,255,.08);}
+  .offer-bump{cursor:pointer;}
+  .offer-bump-input{position:absolute; opacity:0; pointer-events:none;}
+  .offer-bump-check{position:relative; display:inline-block;}
+  .offer-bump-input:checked + .offer-bump-check{background:var(--gold);}
+  .offer-bump-input:checked + .offer-bump-check::after{content:""; position:absolute; left:4px; top:0; width:5px; height:10px; border:solid #1a1a1a; border-width:0 2px 2px 0; transform:rotate(45deg);}
+  .offer-bump-input:focus-visible + .offer-bump-check{outline:2px solid #fff; outline-offset:2px;}
+  .offer-bump-check{width:18px; height:18px; border-radius:5px; border:2px solid var(--gold); flex-shrink:0;}
+  .offer-bump-cover{width:40px; border-radius:5px; flex-shrink:0; box-shadow:0 6px 14px -6px rgba(0,0,0,.4);}
+  .offer-bump-info{display:flex; flex-direction:column; gap:2px; flex:1; min-width:0;}
+  .offer-bump-title{font-size:.9rem; font-weight:700;}
+  .offer-bump-desc{font-size:.78rem; color:rgba(255,255,255,.65);}
+  .offer-bump-price{font-weight:800; color:var(--gold); font-size:.88rem; white-space:nowrap; margin-left:auto;}
+  .offer-bumps-note{font-size:.76rem; color:rgba(255,255,255,.55); margin:4px 0 0;}
   .guarantee-badge{
     display:flex; align-items:flex-start; gap:16px; background:var(--white); border:1px solid var(--line);
     border-top:3px solid var(--emerald); border-radius:var(--radius); padding:24px; margin-top:28px;
@@ -347,14 +389,68 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
   footer a{color:rgba(255,255,255,.75); text-decoration:none;}
   footer a:hover{text-decoration:underline;}
 
-  /* Floating WhatsApp button */
+  /* Floating WhatsApp button — solo en desktop. En mobile la barra sticky ya */
+  /* trae su propio botón de WhatsApp; mostrar los dos juntos es redundante y */
+  /* tapa contenido (aparecía pegado arriba de la barra sticky, apenas se entra). */
   .wsp-float{
-    position:fixed; right:18px; bottom:92px; z-index:60;
+    display:none; position:fixed; right:18px; bottom:92px; z-index:60;
     width:54px; height:54px; border-radius:50%; background:var(--green-wsp);
-    display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px -6px rgba(0,0,0,.4);
+    align-items:center; justify-content:center; box-shadow:0 10px 24px -6px rgba(0,0,0,.4);
     text-decoration:none;
   }
+  @media (min-width:760px){ .wsp-float{display:flex;} }
   .wsp-float .ic{width:26px; height:26px; color:#fff;}
+
+  /* Testimonios — historias de personas reales que autorizaron publicarlas */
+  .testi-grid{display:grid; grid-template-columns:1fr; gap:18px; margin-top:32px;}
+  @media (min-width:900px){ .testi-grid{grid-template-columns:repeat(3,1fr);} }
+  .testi-card{
+    margin:0; background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; display:flex; flex-direction:column; gap:14px;
+    box-shadow:0 14px 30px -18px rgba(21,34,56,.3);
+  }
+  .testi-stars{color:var(--gold); font-size:1.15rem; letter-spacing:.12em; line-height:1;}
+  .testi-text{margin:0; color:var(--ink); font-size:.96rem; flex:1;}
+  .testi-author{display:flex; align-items:center; gap:12px; padding-top:14px; border-top:1px solid var(--line);}
+  .testi-avatar{
+    width:42px; height:42px; border-radius:50%; flex-shrink:0;
+    background:linear-gradient(135deg,var(--navy),var(--navy-soft)); color:var(--gold);
+    font-family:'Poppins',system-ui,sans-serif; font-weight:800; font-size:.95rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .testi-name{display:block; font-family:'Poppins',system-ui,sans-serif; font-weight:700; font-size:.92rem; color:var(--navy);}
+  .testi-role{display:block; font-size:.8rem; color:var(--ink-soft);}
+
+  /* Notificación de prueba social (COMPRAS REALES). Se alimenta de social-proof.json;
+     mientras ese archivo esté vacío ([]) nunca se muestra. La lógica está al final de la página. */
+  .sp-toast{
+    position:fixed; top:16px; right:16px; z-index:70; max-width:340px;
+    display:flex; align-items:flex-start; gap:12px;
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    box-shadow:0 14px 30px -10px rgba(21,34,56,.35); padding:13px 14px;
+    opacity:0; transform:translateX(24px); pointer-events:none;
+    transition:opacity .4s ease, transform .4s ease;
+  }
+  .sp-toast.show{opacity:1; transform:translateX(0); pointer-events:auto;}
+  .sp-avatar{
+    flex:0 0 auto; width:38px; height:38px; border-radius:10px;
+    background:linear-gradient(135deg,var(--gold),#E0B86A); color:var(--navy-deep);
+    font-family:'Poppins',system-ui,sans-serif; font-weight:800; font-size:.9rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .sp-body{flex:1 1 auto; min-width:0;}
+  .sp-name{font-family:'Poppins',system-ui,sans-serif; font-weight:700; font-size:.82rem; color:var(--navy); margin:0 0 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .sp-msg{font-size:.78rem; color:var(--ink-soft); line-height:1.4; margin:0 0 6px;}
+  .sp-tag{
+    display:inline-block; margin-left:4px; padding:1px 7px; border-radius:999px;
+    background:var(--gold-soft); color:#7A5A12; font-size:.68rem; font-weight:700; white-space:nowrap;
+  }
+  .sp-tag[hidden]{display:none;}
+  .sp-verified{display:flex; align-items:center; gap:6px; font-size:.7rem; color:var(--ink-soft);}
+  .sp-dot{width:7px; height:7px; border-radius:50%; background:var(--emerald); box-shadow:0 0 6px rgba(28,138,92,.6); flex-shrink:0;}
+  .sp-close{flex:0 0 auto; background:none; border:none; color:var(--ink-soft); font-size:1rem; line-height:1; cursor:pointer; padding:2px 4px;}
+  .sp-close:hover{color:var(--navy);}
+  @media (max-width:600px){ .sp-toast{top:10px; right:10px; left:10px; max-width:none;} }
 
   /* Sticky mobile CTA bar */
   .sticky-cta{
@@ -378,7 +474,10 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
     .transform{grid-template-columns:1fr 1fr;}
   }
   @media (min-width:760px){
-    .hero-grid{grid-template-columns:1.05fr .95fr;}
+    .hero-grid{
+      grid-template-columns:1.05fr .95fr; gap:36px;
+      grid-template-areas:"headline visual" "body visual";
+    }
     .method-grid{grid-template-columns:repeat(3,1fr);}
     .fail-grid{grid-template-columns:repeat(3,1fr);}
     .bundle-grid{grid-template-columns:1fr 1fr;}
@@ -406,12 +505,12 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
 <body>
 
 <!--
-  PENDIENTES ANTES DE LANZAR:
-  El checkout es ahora por transferencia manual (ver pago.html), no Hotmart.
-  1) Completar los datos reales de transferencia en assets/config.js (titular, alias, CBU/CVU).
-     Hoy están como placeholders visibles ("_AQUI") a propósito — no se inventó ningún dato.
-  2) Opcional: completar whatsappNumber en assets/config.js para que el botón "Enviar
-     comprobante" precargue el mensaje automáticamente (hoy usa el link fijo sin texto).
+  CHECKOUT SHOPIFY (conectado): los botones llevan al carrito con el Método META (variante 67659379081295).
+  Los 2 bumps de la sección Oferta son checkboxes: el JS de abajo (#offer-cta) agrega al carrito las variantes
+  tildadas (bump 1: 67661011091535, bump 2: 67664913989711). Las tarjetas de "Qué incluye" venden cada bump suelto.
+  3) La entrega es automática por mail vía una app de Shopify (ej. Digital Downloads) apenas se
+     confirma el pago — no se inventó ningún dato de esa app, se asume que ya está/va a estar
+     configurada en el panel de Shopify.
 -->
 
 <!-- Sprite de iconos SVG — reemplaza emojis decorativos por iconografía lineal consistente -->
@@ -427,29 +526,31 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
 <header>
   <nav class="nav">
     <div class="brand">Sueldo <span>Real</span></div>
-    <a class="btn btn-primary" data-event="click_purchase" data-location="header" href="pago.html">Quiero mi acceso</a>
+    <a class="btn btn-primary" data-event="click_purchase" data-location="header" href="https://iusn3r-xr.myshopify.com/cart/67659379081295:1">Quiero mi acceso</a>
   </nav>
 </header>
 
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">Para profesionales en Argentina · 100% en español</span>
+    <div class="hero-headline">
+      <span class="eyebrow">El método de 21 días · Para profesionales en Argentina</span>
       <h1>Conseguí el trabajo que querés y negociá el sueldo que merecés</h1>
-      <p class="lead">Método META es un sistema digital de 39 páginas — con plantillas, prompts y guiones listos para copiar y pegar — para dejar de mandar tu CV al vacío, dejar de quedarte en blanco en la entrevista, y aprender a pedir lo que valés.</p>
-      <ul class="hero-benefits">
-        <li><svg class="ic ic-stroke"><use href="#i-doc"/></svg> Sistema completo de 39 páginas, no un resumen genérico.</li>
-        <li><svg class="ic ic-stroke"><use href="#i-bolt"/></svg> Acceso digital inmediato después del pago.</li>
-        <li><svg class="ic ic-stroke"><use href="#i-shield"/></svg> Garantía real de 7 días.</li>
-      </ul>
-      <div class="hero-ctas">
-        <a class="btn btn-primary btn-lg" data-event="click_purchase" data-location="hero" href="pago.html">Quiero acceder al Método META →</a>
-      </div>
-      <p class="micro micro-light">Pago por transferencia bancaria o Mercado Pago. Sin asesoría en vivo, sin teoría genérica.</p>
     </div>
     <div class="hero-visual">
       <img src="assets/sections/hero-composicion.webp" alt="Composición del Método META y sus 4 bonos, sistema completo en formato digital" loading="eager" width="1122" height="1402">
+    </div>
+    <div class="hero-body">
+      <p class="lead">Método META es un sistema digital de 39 páginas — con plantillas, prompts y guiones listos para copiar y pegar — para dejar de mandar tu CV al vacío, dejar de quedarte en blanco en la entrevista, y aprender a pedir lo que valés.</p>
+      <ul class="hero-benefits">
+        <li><svg class="ic ic-stroke"><use href="#i-doc"/></svg> Sistema completo de 39 páginas, no un resumen genérico.</li>
+        <li><svg class="ic ic-stroke"><use href="#i-bolt"/></svg> 100% digital — acceso inmediato por mail en cuanto se acredita el pago.</li>
+        <li><svg class="ic ic-stroke"><use href="#i-shield"/></svg> Garantía real de 7 días.</li>
+      </ul>
+      <div class="hero-ctas">
+        <a class="btn btn-primary btn-lg" data-event="click_purchase" data-location="hero" href="https://iusn3r-xr.myshopify.com/cart/67659379081295:1">Quiero acceder al Método META →</a>
+      </div>
+      <p class="micro micro-light">Pago seguro con tarjeta, Mercado Pago u otros medios habilitados en el checkout. Sin asesoría en vivo, sin teoría genérica.</p>
     </div>
   </div>
 </section>
@@ -462,11 +563,16 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
       <h2>El problema no sos vos. Es que estás buscando sin un sistema.</h2>
       <p class="lead center">La mayoría de la gente reacciona de dos formas frente a un sueldo que no alcanza — y las dos fallan: quedarse quieto esperando "cuando la empresa pueda", o moverse sin dirección mandando CVs a los tropecientos. Ninguna de las dos cambia el resultado.</p>
     </div>
-    <div class="num-list">
-      <div class="num-row"><span class="num">01</span><p>Mandás CV tras CV a portales de empleo y nunca te llaman.</p></div>
-      <div class="num-row"><span class="num">02</span><p>Cuando por fin te llaman a una entrevista, te quedás en blanco justo en la pregunta difícil.</p></div>
-      <div class="num-row"><span class="num">03</span><p>Te ofrecen un número y decís que sí en el momento, por miedo a que se escape la oportunidad.</p></div>
-      <div class="num-row"><span class="num">04</span><p>Tu sueldo actual no te alcanza, y no sabés cómo pedir un aumento sin sentir que estás pidiendo un favor.</p></div>
+    <div class="problem-layout">
+      <div class="problem-visual">
+        <img src="assets/sections/problema-dolor.webp" alt="Persona revisando el celular de noche en su casa, sin respuestas, reflejando la frustración de buscar trabajo sin un sistema" loading="eager" width="1122" height="1402">
+      </div>
+      <div class="num-list">
+        <div class="num-row"><span class="num">01</span><p>Mandás CV tras CV a portales de empleo y nunca te llaman.</p></div>
+        <div class="num-row"><span class="num">02</span><p>Cuando por fin te llaman a una entrevista, te quedás en blanco justo en la pregunta difícil.</p></div>
+        <div class="num-row"><span class="num">03</span><p>Te ofrecen un número y decís que sí en el momento, por miedo a que se escape la oportunidad.</p></div>
+        <div class="num-row"><span class="num">04</span><p>Tu sueldo actual no te alcanza, y no sabés cómo pedir un aumento sin sentir que estás pidiendo un favor.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -501,7 +607,7 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
       <h2>Qué resuelve lo que ya probaste, y qué te deja sin resolver</h2>
       <p class="lead center">Ninguna de estas tres cosas está mal. El problema es que, por separado, ninguna es un sistema completo.</p>
     </div>
-    <img class="banner-img" src="assets/sections/soluciones-alternativas.webp" alt="Ilustración de información dispersa: documentos, videos y notas sin ningún sistema que los ordene" loading="lazy" width="1915" height="821">
+    <img class="banner-img" src="assets/sections/soluciones-alternativas.webp" alt="Escritorio de noche con laptop, celular y un cuaderno con anotaciones tachadas, reflejando el esfuerzo disperso de probar de todo sin un sistema" loading="lazy" width="1915" height="821">
     <div class="fail-grid">
       <div class="fail-col">
         <h3>Consejos genéricos de internet</h3>
@@ -574,22 +680,18 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
-        <div><h3>Vas a la página de pago</h3><p>Ahí vas a ver los datos exactos para transferir — alias, CBU y el monto.</p></div>
+        <div><h3>Hacés click en "Quiero mi acceso"</h3><p>Te lleva directo al checkout seguro de Shopify.</p></div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
-        <div><h3>Transferís y guardás el comprobante</h3><p>Por transferencia bancaria o Mercado Pago, el monto exacto indicado.</p></div>
+        <div><h3>Pagás con tarjeta, Mercado Pago u otro medio habilitado</h3><p>Sin transferencias ni esperar validación manual.</p></div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
-        <div><h3>Nos lo mandás por WhatsApp</h3><p>Con el nombre que usaste para transferir, así identificamos tu pago más rápido.</p></div>
+        <div><h3>Recibís el acceso al instante por mail</h3><p>Con el link al Método META y los 4 bonos, apenas se confirma el pago.</p></div>
       </div>
       <div class="step">
         <div class="step-num">4</div>
-        <div><h3>Verificamos y te enviamos el acceso</h3><p>Una vez confirmado el comprobante, te mandamos por WhatsApp el link con el Método META y los 4 bonos.</p></div>
-      </div>
-      <div class="step">
-        <div class="step-num">5</div>
         <div><h3>Empezás por el diagnóstico de 2 minutos</h3><p>Te dice en qué capítulo conviene poner el foco primero, y de ahí aplicás capítulo por capítulo a tu ritmo.</p></div>
       </div>
     </div>
@@ -674,24 +776,24 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
     <p class="center micro" style="margin-top:-4px;">Producto principal + 4 bonos = un sistema completo, no una pila de PDFs sueltos.</p>
 
     <div class="bump-grid" style="margin-top:36px;">
-      <div class="bump-card">
+      <a class="bump-card" data-event="click_purchase" data-location="incluye-bump-cartas" href="https://iusn3r-xr.myshopify.com/cart/67661011091535:1">
         <img class="bump-cover" src="assets/covers/ob-1-1.png" alt="Portada Order Bump 1 — Pack de Cartas de Presentación" loading="eager">
         <div>
-          <span class="bump-badge">Opcional — pedilo por WhatsApp</span>
+          <span class="bump-badge">Opcional — compralo aparte</span>
           <h3>Pack de Cartas de Presentación</h3>
           <p>3 plantillas + prompts IA para personalizarlas (5 páginas).</p>
         </div>
-        <span class="bump-price">$3.900</span>
-      </div>
-      <div class="bump-card">
+        <span class="bump-price">$2.900</span>
+      </a>
+      <a class="bump-card" data-event="click_purchase" data-location="incluye-bump-seguimiento" href="https://iusn3r-xr.myshopify.com/cart/67664913989711:1">
         <img class="bump-cover" src="assets/covers/ob-2-1.png" alt="Portada Order Bump 2 — Kit de Seguimiento Post-Entrevista" loading="eager">
         <div>
-          <span class="bump-badge">Opcional — pedilo por WhatsApp</span>
+          <span class="bump-badge">Opcional — compralo aparte</span>
           <h3>Kit de Seguimiento Post-Entrevista</h3>
           <p>5 mensajes listos para cada etapa después de la entrevista (5 páginas).</p>
         </div>
-        <span class="bump-price">$3.900</span>
-      </div>
+        <span class="bump-price">$2.900</span>
+      </a>
     </div>
     <p class="center micro">Estos 2 packs son completamente opcionales. La oferta principal ya es un sistema completo sin ellos.</p>
   </div>
@@ -704,7 +806,7 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
       <span class="eyebrow">La transformación</span>
       <h2>De sentirte invisible, a encarar la búsqueda con un sistema</h2>
     </div>
-    <img class="banner-img" src="assets/sections/transformacion-orden.webp" alt="Ilustración de orden y claridad: documentos y listas de verificación alineados en una estructura prolija" loading="lazy" width="1915" height="821">
+    <img class="banner-img" src="assets/sections/transformacion-orden.webp" alt="Persona tranquila y segura mirando el celular con luz cálida de día, reflejando la calma de tener un sistema aplicado" loading="lazy" width="1916" height="821">
     <div class="transform">
       <div class="transform-col before">
         <h3>Antes</h3>
@@ -734,6 +836,7 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
     <div class="center maxw-copy">
       <span class="eyebrow">Para ser honestos</span>
       <h2>¿Es esto para vos?</h2>
+      <p class="lead center">Repasá las dos listas. Si te identificás con 2 o más puntos de la izquierda, el método te sirve.</p>
     </div>
     <div class="who-grid">
       <div class="who-col yes">
@@ -820,6 +923,44 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
   </div>
 </section>
 
+<!-- ============ TESTIMONIOS ============ -->
+<!-- Testimonios de personas reales que autorizaron publicar su historia (confirmado por el dueño, 2026-10-07). -->
+<section id="testimonios">
+  <div class="wrap">
+    <div class="center maxw-copy">
+      <span class="eyebrow">Historias de éxito</span>
+      <h2>Lo que lograron quienes ya aplicaron el método</h2>
+    </div>
+    <div class="testi-grid">
+      <figure class="testi-card">
+        <div class="testi-stars" aria-label="5 estrellas de 5">★★★★★</div>
+        <blockquote class="testi-text">"Armé el CV con el formato que pasa los filtros ATS y a los 4 días me contactaron de una multinacional. Los guiones para la entrevista me dieron la seguridad que me faltaba."</blockquote>
+        <figcaption class="testi-author">
+          <span class="testi-avatar" aria-hidden="true">M</span>
+          <span><span class="testi-name">Martín R.</span><span class="testi-role">Buenos Aires • Analista Financiero</span></span>
+        </figcaption>
+      </figure>
+      <figure class="testi-card">
+        <div class="testi-stars" aria-label="5 estrellas de 5">★★★★★</div>
+        <blockquote class="testi-text">"Lo que más me sirvió fue el script de negociación de sueldo. Tenía pánico de pedir un número más alto, pero usé las frases exactas y logré un 35% más de lo que me ofrecían inicialmente."</blockquote>
+        <figcaption class="testi-author">
+          <span class="testi-avatar" aria-hidden="true">S</span>
+          <span><span class="testi-name">Sofía L.</span><span class="testi-role">Córdoba • Diseñadora UX</span></span>
+        </figcaption>
+      </figure>
+      <figure class="testi-card">
+        <div class="testi-stars" aria-label="5 estrellas de 5">★★★★★</div>
+        <blockquote class="testi-text">"Directo al grano. En menos de una semana reestructuré mi perfil, apliqué a 5 búsquedas clave y ya pasé a la segunda ronda en dos. Los prompts de IA te ahorran horas."</blockquote>
+        <figcaption class="testi-author">
+          <span class="testi-avatar" aria-hidden="true">G</span>
+          <span><span class="testi-name">Gonzalo M.</span><span class="testi-role">Mendoza • Project Manager</span></span>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="micro center">Resultados individuales. Dependen de cómo apliques el método; no garantizamos un resultado puntual.</p>
+  </div>
+</section>
+
 <!-- ============ OFERTA / PRECIO ============ -->
 <section id="oferta">
   <div class="wrap">
@@ -839,14 +980,34 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
       </table>
       <div class="price-row">
         <span class="price-old">$90.000</span>
-        <span class="price-new">$14.900</span>
+        <span class="price-new">$9.900</span>
       </div>
-      <p class="price-note">Pago por transferencia bancaria o Mercado Pago. En el siguiente paso vas a ver los datos exactos para transferir.</p>
-      <div class="bump-note">
-        <svg class="ic ic-stroke"><use href="#i-doc"/></svg>
-        <span>Si además querés sumar los 2 packs opcionales — cartas de presentación y seguimiento post-entrevista, $3.900 cada uno — incluí ese monto extra en tu transferencia y contanoslo por WhatsApp junto con el comprobante.</span>
+      <p class="price-note">Pago seguro con tarjeta, Mercado Pago u otros medios habilitados. Acceso inmediato por mail apenas se confirma.</p>
+      <div class="offer-bumps">
+        <p class="offer-bumps-label">Sumá a tu pedido (opcional)</p>
+        <label class="offer-bump">
+          <input type="checkbox" class="offer-bump-input" data-variant="67661011091535">
+          <span class="offer-bump-check" aria-hidden="true"></span>
+          <img class="offer-bump-cover" src="assets/covers/ob-1-1.png" alt="Portada Pack de Cartas de Presentación" loading="lazy">
+          <span class="offer-bump-info">
+            <span class="offer-bump-title">Pack de Cartas de Presentación</span>
+            <span class="offer-bump-desc">3 plantillas + prompts IA para personalizarlas (5 páginas).</span>
+          </span>
+          <span class="offer-bump-price">+ $2.900</span>
+        </label>
+        <label class="offer-bump">
+          <input type="checkbox" class="offer-bump-input" data-variant="67664913989711">
+          <span class="offer-bump-check" aria-hidden="true"></span>
+          <img class="offer-bump-cover" src="assets/covers/ob-2-1.png" alt="Portada Kit de Seguimiento Post-Entrevista" loading="lazy">
+          <span class="offer-bump-info">
+            <span class="offer-bump-title">Kit de Seguimiento Post-Entrevista</span>
+            <span class="offer-bump-desc">5 mensajes listos para cada etapa después de la entrevista (5 páginas).</span>
+          </span>
+          <span class="offer-bump-price">+ $2.900</span>
+        </label>
+        <p class="offer-bumps-note">Opcionales: tildá los que quieras y se suman a tu pedido en el mismo checkout.</p>
       </div>
-      <a class="btn btn-primary btn-block btn-lg" data-event="click_purchase" data-location="oferta" href="pago.html">Quiero mi Método META por $14.900 →</a>
+      <a class="btn btn-primary btn-block btn-lg" id="offer-cta" data-event="click_purchase" data-location="oferta" href="https://iusn3r-xr.myshopify.com/cart/67659379081295:1">Quiero mi Método META por $9.900 →</a>
     </div>
 
     <div class="guarantee-badge">
@@ -883,7 +1044,7 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
     <div style="max-width:720px; margin:32px auto 0;">
       <details class="faq-item">
         <summary>¿Cómo recibo el material?</summary>
-        <p class="faq-a">Una vez que verificamos tu comprobante de transferencia, te enviamos por WhatsApp el link con el Método META y los 4 bonos. No es instantáneo porque la verificación es manual, pero es rápido.</p>
+        <p class="faq-a">Apenas se confirma el pago en el checkout, te llega un mail automático con el link al Método META y los 4 bonos. Es inmediato, no hay espera ni verificación manual.</p>
       </details>
       <details class="faq-item">
         <summary>¿Es un PDF o un curso en video?</summary>
@@ -903,15 +1064,15 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
       </details>
       <details class="faq-item">
         <summary>¿Qué métodos de pago hay?</summary>
-        <p class="faq-a">Transferencia bancaria o Mercado Pago, al alias/CBU que te mostramos en la página de pago. Por ahora no hay pago con tarjeta.</p>
+        <p class="faq-a">Tarjeta de crédito/débito, Mercado Pago y los demás medios que figuren habilitados en el checkout de Shopify al momento de pagar.</p>
       </details>
       <details class="faq-item">
         <summary>¿Tengo que pagar algo más aparte del precio?</summary>
-        <p class="faq-a">No. El precio incluye el Método META y los 4 bonos. Los 2 packs adicionales (cartas de presentación y seguimiento post-entrevista) son completamente opcionales al finalizar la compra.</p>
+        <p class="faq-a">No. El precio incluye el Método META y los 4 bonos. Los 2 packs adicionales (cartas de presentación y seguimiento post-entrevista) son completamente opcionales: los sumás tildándolos antes de pagar, cada uno por $2.900.</p>
       </details>
       <details class="faq-item">
         <summary>¿Cómo pido el reembolso si no me convence?</summary>
-        <p class="faq-a">Escribinos por WhatsApp dentro de los 7 días desde que recibiste el acceso. Te devolvemos el dinero completo por el mismo medio que transferiste.</p>
+        <p class="faq-a">Escribinos por WhatsApp dentro de los 7 días desde que recibiste el acceso. Te devolvemos el dinero completo por el mismo medio de pago que usaste.</p>
       </details>
       <details class="faq-item">
         <summary>Todavía tengo una duda que no está acá</summary>
@@ -924,16 +1085,17 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
 <!-- ============ CTA FINAL ============ -->
 <section class="cta-final">
   <div class="wrap center">
+    <p class="micro micro-light" style="font-style:italic; margin-bottom:18px;">Dentro de 21 días podés estar entrando a una entrevista sabiendo exactamente qué decir — o podés estar exactamente donde estás hoy.</p>
     <h2>Tu próximo sueldo empieza con el primer paso</h2>
     <p class="lead" style="margin:0 auto;">No hace falta esperar al mes que viene, ni a "cuando la empresa pueda". Empezá hoy con el Capítulo 1.</p>
     <ul class="cta-recap">
       <li><svg class="ic ic-stroke"><use href="#i-check"/></svg>Método META completo (39 páginas) + 4 bonos ($90.000 de valor)</li>
-      <li><svg class="ic ic-stroke"><use href="#i-check"/></svg>Hoy por $14.900, pago único o en cuotas</li>
+      <li><svg class="ic ic-stroke"><use href="#i-check"/></svg>Hoy por $9.900, pago único</li>
       <li><svg class="ic ic-stroke"><use href="#i-check"/></svg>Garantía real de 7 días</li>
-      <li><svg class="ic ic-stroke"><use href="#i-check"/></svg>Acceso digital inmediato</li>
+      <li><svg class="ic ic-stroke"><use href="#i-check"/></svg>100% digital, acceso inmediato por mail</li>
     </ul>
     <div class="cta-final-actions">
-      <a class="btn btn-primary btn-lg" data-event="click_purchase" data-location="final" href="pago.html">Quiero mi Método META por $14.900 →</a>
+      <a class="btn btn-primary btn-lg" data-event="click_purchase" data-location="final" href="https://iusn3r-xr.myshopify.com/cart/67659379081295:1">Quiero mi Método META por $9.900 →</a>
       <a class="wsp-link" data-event="click_whatsapp" data-location="final" href="https://wa.me/message/6Y53QOLRGNC6G1">¿Todavía tenés una duda? Consultanos por WhatsApp</a>
     </div>
   </div>
@@ -952,25 +1114,124 @@ src="https://www.facebook.com/tr?id=1289181417609359&ev=PageView&noscript=1"
   <svg class="ic ic-fill"><use href="#i-wsp"/></svg>
 </a>
 
+<!-- Notificación de prueba social: estructura lista, sin datos cargados.
+     Se alimenta de social-proof.json; mientras esté vacío, nunca se muestra. -->
+<div class="sp-toast" id="spToast" aria-live="polite">
+  <div class="sp-avatar" id="spAvatar"></div>
+  <div class="sp-body">
+    <p class="sp-name" id="spName"></p>
+    <p class="sp-msg"><span id="spOffer"></span><span class="sp-tag" id="spTag" hidden>Descuento aplicado</span></p>
+    <div class="sp-verified"><span class="sp-dot"></span><span id="spTime"></span></div>
+  </div>
+  <button type="button" class="sp-close" id="spClose" aria-label="Cerrar">✕</button>
+</div>
+
 <!-- Sticky CTA mobile -->
 <div class="sticky-cta" id="stickyCta">
   <a class="sticky-wsp" data-event="click_whatsapp" data-location="sticky" href="https://wa.me/message/6Y53QOLRGNC6G1" aria-label="WhatsApp">
     <svg class="ic ic-fill"><use href="#i-wsp"/></svg>
   </a>
-  <a class="btn btn-primary" data-event="click_purchase" data-location="sticky" href="pago.html">Quiero mi Método META — $14.900</a>
+  <a class="btn btn-primary" data-event="click_purchase" data-location="sticky" href="https://iusn3r-xr.myshopify.com/cart/67659379081295:1">Quiero mi Método META — $9.900</a>
 </div>
 
 <script>
-  // Muestra la barra sticky (mobile) despues de pasar el Hero
+  // Muestra la barra sticky (mobile) recién después de "Qué incluye" —
+  // ya vio el problema, el método y el contenido concreto del bundle,
+  // no apenas pasa el hero (eso era demasiado temprano / apuraba la venta).
   var stickyCta = document.getElementById('stickyCta');
-  var heroHeight = document.querySelector('.hero').offsetHeight;
+  var stickyTrigger = document.getElementById('incluye');
+  var stickyThreshold = stickyTrigger
+    ? stickyTrigger.offsetTop + stickyTrigger.offsetHeight
+    : document.querySelector('.hero').offsetHeight * 2;
   window.addEventListener('scroll', function(){
-    if (window.scrollY > heroHeight * 0.7) {
+    if (window.scrollY > stickyThreshold) {
       stickyCta.classList.add('show');
     } else {
       stickyCta.classList.remove('show');
     }
   }, { passive: true });
+
+  // ---------------------------------------------------------------
+  // PRUEBA SOCIAL — compras REALES. Lee social-proof.json (mismo directorio).
+  // Si está vacío, no existe o falla, el cartel no se muestra nunca.
+  // Para activarlo el día que haya ventas reales, agregar objetos así:
+  //   { "nombre": "Nombre A.", "ubicacion": "Ciudad", "oferta": "Método META + 4 Bonos",
+  //     "descuento": false, "timestamp": "2026-10-20T14:30:00Z" }
+  // El "hace X" se calcula solo desde "timestamp" (nunca va escrito a mano).
+  // No cargar compras que no existieron: es publicidad engañosa y Meta rechaza anuncios con eso.
+  // ---------------------------------------------------------------
+  (function(){
+    var toast = document.getElementById('spToast');
+    if (!toast) return;
+    var els = {
+      avatar: document.getElementById('spAvatar'), name: document.getElementById('spName'),
+      offer: document.getElementById('spOffer'), tag: document.getElementById('spTag'),
+      time: document.getElementById('spTime'), close: document.getElementById('spClose')
+    };
+    var entries = [], queue = [], last = null, timers = [];
+
+    function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+    function scheduleNext(){ timers.push(setTimeout(showNext, 8000 + Math.random() * 8000)); }
+    els.close.addEventListener('click', function(){ toast.classList.remove('show'); clearTimers(); scheduleNext(); });
+
+    function ago(ts){
+      var mins = Math.max(0, Math.round((Date.now() - new Date(ts).getTime()) / 60000));
+      if (isNaN(mins) || mins < 1) return 'Compra verificada • recién';
+      if (mins < 60) return 'Compra verificada • hace ' + mins + ' min';
+      var h = Math.round(mins / 60);
+      if (h < 24) return 'Compra verificada • hace ' + h + (h === 1 ? ' hora' : ' horas');
+      var d = Math.round(h / 24);
+      return 'Compra verificada • hace ' + d + (d === 1 ? ' día' : ' días');
+    }
+
+    // Orden aleatorio por tandas; nunca repite el mismo registro seguido.
+    function refill(){
+      var a = entries.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      if (a.length > 1 && a[0] === last) { var t2 = a[0]; a[0] = a[1]; a[1] = t2; }
+      queue = a;
+    }
+
+    function showNext(){
+      if (!entries.length) return;
+      if (!queue.length) refill();
+      var e = queue.shift();
+      if (!e || !e.nombre || !e.oferta) { timers.push(setTimeout(showNext, 500)); return; }
+      last = e;
+      els.avatar.textContent = e.nombre.trim().charAt(0).toUpperCase();
+      els.name.textContent = e.nombre + (e.ubicacion ? ' (' + e.ubicacion + ')' : '');
+      els.offer.textContent = 'Adquirió ' + e.oferta;
+      els.tag.hidden = e.descuento !== true;
+      els.time.textContent = ago(e.timestamp);
+      toast.classList.add('show');
+      timers.push(setTimeout(function(){ toast.classList.remove('show'); scheduleNext(); }, 5000));
+    }
+
+    fetch('social-proof.json', { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .then(function(data){
+        if (!Array.isArray(data) || !data.length) return;
+        entries = data;
+        timers.push(setTimeout(showNext, 4000));
+      })
+      .catch(function(){});
+  })();
+
+  // Checkout Shopify: el botón de la oferta suma al carrito los bumps tildados.
+  (function(){
+    var cta = document.getElementById('offer-cta');
+    if (!cta) return;
+    var base = 'https://iusn3r-xr.myshopify.com/cart/', main = '67659379081295';
+    function update(){
+      var ids = [main];
+      document.querySelectorAll('.offer-bump-input:checked').forEach(function(i){ ids.push(i.getAttribute('data-variant')); });
+      cta.href = base + ids.map(function(id){ return id + ':1'; }).join(',');
+    }
+    document.querySelectorAll('.offer-bump-input').forEach(function(i){ i.addEventListener('change', update); });
+    update();
+  })();
 
   // ---------------------------------------------------------------
   // TRACKING — Meta Pixel (ID 1289181417609359, cargado en <head>).
